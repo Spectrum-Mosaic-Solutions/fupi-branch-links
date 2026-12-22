@@ -1,0 +1,51 @@
+name: Fupi Branch Links
+description: One short link and QR code for each pull request, always on its latest preview.
+author: Spectrum Mosaic Solutions
+branding:
+  icon: link
+  color: orange
+
+inputs:
+  api-key:
+    description: A Fupi API key (paid plans). Keep it in a repository secret.
+    # Not marked required: a pull request from a fork gets no secrets, and that is not an error.
+    required: false
+  production-url:
+    description: Where the link goes once the pull request merges, such as https://www.example.com
+    required: true
+  url:
+    description: The preview address. Left out, it comes from the deployment event.
+    required: false
+  environment:
+    description: Only act on this deployment environment, for repositories that deploy several apps.
+    required: false
+  domain:
+    description: One of your custom domains on Fupi. Left out, your plan's short domain.
+    required: false
+  key:
+    description: The link's ending. It must contain {number}, which becomes the pull request's number. Left out, one that is hard to guess.
+    required: false
+  comment:
+    description: Set to false to skip the comment on the pull request.
+    required: false
+    default: 'true'
+  fail-on-error:
+    description: Set to true to fail the job when the link cannot be made or changed. Normally it is only a warning.
+    required: false
+    default: 'false'
+  github-token:
+    description: The token that reads the pull request and writes the comment.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  short-url:
+    description: The short link.
+  qr-url:
+    description: The address of the QR code image (PNG).
+  link-id:
+    description: The link's id in Fupi's API.
+
+runs:
+  using: node24
+  main: src/main.js

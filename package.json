@@ -1,0 +1,11 @@
+{
+  "name": "fupi-branch-links",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One short link and QR code per pull request, always on its latest preview.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
