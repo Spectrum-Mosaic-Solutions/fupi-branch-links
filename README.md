@@ -39,6 +39,10 @@ jobs:
           production-url: https://www.example.com
 ```
 
+4. **On Vercel, turn on the signal the action listens for.** New Vercel projects have it off. In your Vercel project, open **Settings**, then **Git**, and turn on **deployment_status Events**. Then push again, because Vercel does not send it for earlier previews.
+
+If a preview deploys and no comment appears, check that your host is creating deployments: they are listed under **Deployments** on your repository's page.
+
 ## Inputs
 
 | Input | Needed | What it does |
@@ -77,7 +81,7 @@ Without `environment`, every preview in the repository moves the same link. To g
 
 ## Good to know
 
-- **The random letters in the ending are not a password.** They stop people guessing the next pull request's link. If a preview must stay private, use your host's own protection. A `key` you choose has no random letters.
+- **The random letters in the ending are not a password.** They stop people guessing the next pull request's link. If a preview must stay private, use your host's own protection. Vercel asks people to sign in to see a preview unless you change that, on a phone too. A `key` you choose has no random letters.
 - **Pull requests from forks get no link,** because GitHub does not share secrets with them. Dependabot's need the key saved as a Dependabot secret too.
 - **Each pull request uses one link** from your plan's monthly allowance.
 - **A moved link can take a minute or so** to change everywhere.
